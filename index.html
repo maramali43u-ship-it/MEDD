@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع معلومات الأدوية - حمص</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- شاشة الترحيب مع إدخال الاسم -->
+    <div id="welcome-screen" class="welcome-screen active">
+        <div class="welcome-content">
+            <div class="logo-container">
+                <i class="fas fa-pills"></i>
+                <h1>موقع معلومات الأدوية</h1>
+            </div>
+            <div class="name-input-container">
+                <label for="user-name">أدخل اسمك للبدء:</label>
+                <input type="text" id="user-name" placeholder="اسمك هنا..." autocomplete="off">
+                <button id="start-btn" class="start-btn">
+                    <span>ابدأ</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر مع اسم المستخدم -->
+    <header class="header">
+        <div class="user-profile">
+            <div class="user-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <span id="display-name" class="user-name">مرحباً بك</span>
+        </div>
+        <div class="logo">
+            <i class="fas fa-pills"></i>
+            <span>معلومات الأدوية</span>
+        </div>
+        <button id="menu-toggle" class="menu-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- القائمة الجانبية -->
+    <nav id="side-menu" class="side-menu">
+        <div class="menu-header">
+            <i class="fas fa-pills"></i>
+            <span>القائمة</span>
+        </div>
+        <ul class="menu-list">
+            <li><a href="#" data-page="home"><i class="fas fa-home"></i>الرئيسية</a></li>
+            <li><a href="#" data-page="painkillers"><i class="fas fa-tablets"></i>الأدوية المسكنة</a></li>
+            <li><a href="#" data-page="digestive"><i class="fas fa-stomach"></i>الأدوية الهضمية</a></li>
+            <li><a href="#" data-page="dermatological"><i class="fas fa-hand-holding-medical"></i>الأدوية الجلدية</a></li>
+            <li><a href="#" data-page="favorites"><i class="fas fa-heart"></i>المفضلة</a></li>
+            <li><a href="#" data-page="about"><i class="fas fa-info-circle"></i>حول التطبيق</a></li>
+        </ul>
+        <div class="menu-footer">
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fas fa-moon"></i>
+                <span>الوضع الليلي</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- الصفحة الرئيسية -->
+        <section id="home-page" class="page active">
+            <div class="hero-section">
+                <h1>مرحباً بك في موقع معلومات الأدوية</h1>
+                <p>مصدرك الموثوق للمعلومات الدوائية في محافظة حمص</p>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <i class="fas fa-pills"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">36</span>
+                            <span class="stat-label">دواء</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-list"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">فئات</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-info">
+                            <span class="stat-number">4.8</span>
+                            <span class="stat-label">تقييم</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="categories-preview">
+                    <h2>تصفح حسب الفئة</h2>
+                    <div class="category-cards">
+                        <div class="category-card" data-category="painkillers">
+                            <div class="card-icon">
+                                <i class="fas fa-tablets"></i>
+                            </div>
+                            <h3>الأدوية المسكنة</h3>
+                            <p>12 دواء</p>
+                        </div>
+                        <div class="category-card" data-category="digestive">
+                            <div class="card-icon">
+                                <i class="fas fa-stomach"></i>
+                            </div>
+                            <h3>الأدوية الهضمية</h3>
+                            <p>12 دواء</p>
+                        </div>
+                        <div class="category-card" data-category="dermatological">
+                            <div class="card-icon">
+                                <i class="fas fa-hand-holding-medical"></i>
+                            </div>
+                            <h3>الأدوية الجلدية</h3>
+                            <p>12 دواء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- صفحة الأدوية المسكنة -->
+        <section id="painkillers-page" class="page">
+            <div class="page-header">
+                <h1>الأدوية المسكنة</h1>
+                <div class="search-container">
+                    <input type="text" id="painkillers-search" placeholder="ابحث عن دواء...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="drugs-grid" id="painkillers-grid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة الأدوية الهضمية -->
+        <section id="digestive-page" class="page">
+            <div class="page-header">
+                <h1>الأدوية الهضمية</h1>
+                <div class="search-container">
+                    <input type="text" id="digestive-search" placeholder="ابحث عن دواء...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="drugs-grid" id="digestive-grid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة الأدوية الجلدية -->
+        <section id="dermatological-page" class="page">
+            <div class="page-header">
+                <h1>الأدوية الجلدية</h1>
+                <div class="search-container">
+                    <input type="text" id="dermatological-search" placeholder="ابحث عن دواء...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <div class="drugs-grid" id="dermatological-grid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- صفحة المفضلة -->
+        <section id="favorites-page" class="page">
+            <div class="page-header">
+                <h1>الأدوية المفضلة</h1>
+            </div>
+            <div class="drugs-grid" id="favorites-grid">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+            <div class="empty-favorites" id="empty-favorites">
+                <i class="fas fa-heart"></i>
+                <p>لا توجد أدوية مفضلة حالياً</p>
+                <p>اضغط على أيقونة القلب في صفحة الدواء لإضافته إلى المفضلة</p>
+            </div>
+        </section>
+
+        <!-- صفحة حول التطبيق -->
+        <section id="about-page" class="page">
+            <div class="about-content">
+                <h1>حول التطبيق</h1>
+                <div class="about-card">
+                    <div class="about-icon">
+                        <i class="fas fa-pills"></i>
+                    </div>
+                    <h2>موقع معلومات الأدوية</h2>
+                    <p>مصدرك الموثوق للمعلومات الدوائية في محافظة حمص</p>
+                    <p>يحتوي التطبيق على معلومات شاملة عن 36 دواءً مقسمة إلى 3 فئات رئيسية: المسكنات، الهضمية، والجلدية.</p>
+                    <div class="features-list">
+                        <h3>المميزات:</h3>
+                        <ul>
+                            <li><i class="fas fa-check"></i> معلومات مفصلة عن كل دواء</li>
+                            <li><i class="fas fa-check"></i> إمكانية البحث السريع</li>
+                            <li><i class="fas fa-check"></i> قائمة مفضلة شخصية</li>
+                            <li><i class="fas fa-check"></i> طباعة بطاقات الأدوية</li>
+                            <li><i class="fas fa-check"></i> وضع ليلي مريح للعين</li>
+                        </ul>
+                    </div>
+                    <div class="contact-info">
+                        <h3>معلومات التواصل:</h3>
+                        <p><i class="fas fa-envelope"></i> info@drugs-homs.com</p>
+                        <p><i class="fas fa-phone"></i> +963 123 456 789</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- نافذة تفاصيل الدواء -->
+    <div id="drug-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-drug-name">اسم الدواء</h2>
+                <button id="close-modal" class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="drug-image-container">
+                    <img id="modal-drug-image" src="" alt="صورة الدواء">
+                    <div class="image-controls">
+                        <button id="rotate-image" class="control-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button id="zoom-image" class="control-btn">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="drug-details">
+                    <div class="detail-item">
+                        <h3>التركيب</h3>
+                        <p id="modal-composition">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>الشكل الصيدلاني</h3>
+                        <p id="modal-form">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>آلية التأثير</h3>
+                        <p id="modal-mechanism">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>الاستطباب</h3>
+                        <p id="modal-indication">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>الجرعة</h3>
+                        <p id="modal-dosage">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>العيار</h3>
+                        <p id="modal-caliber">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>ملاحظات</h3>
+                        <p id="modal-notes">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>طريقة الاستعمال</h3>
+                        <p id="modal-usage">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>الخلاصة</h3>
+                        <p id="modal-summary">---</p>
+                    </div>
+                    <div class="detail-item">
+                        <h3>سعر العموم</h3>
+                        <p id="modal-price">---</p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="favorite-btn" class="action-btn">
+                    <i class="far fa-heart"></i>
+                    <span>إضافة للمفضلة</span>
+                </button>
+                <button id="print-btn" class="action-btn">
+                    <i class="fas fa-print"></i>
+                    <span>طباعة البطاقة</span>
+                </button>
+                <button id="share-btn" class="action-btn">
+                    <i class="fas fa-share-alt"></i>
+                    <span>مشاركة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <p>جميع الحقوق محفوظة &copy; 2023</p>
+        <p>صمم بواسطة: Youlla Al Abdullah</p>
+    </footer>
+
+    <!-- رسالة التأكيد -->
+    <div id="toast" class="toast">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-message">تمت العملية بنجاح</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
